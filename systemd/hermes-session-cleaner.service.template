@@ -1,0 +1,30 @@
+# systemd user unit for the Session Cleaner sidecar.
+#
+# Rendered by install.sh — placeholders are substituted, then the file is
+# written to ~/.config/systemd/user/hermes-session-cleaner.service.
+#
+#   __WORKDIR__     absolute path of <extension>/sidecar
+#   __INSTALLDIR__  absolute path of the extension entry directory
+#   __STATEDIR__    WebUI state dir (where sidecar-auth/<id>.token is minted)
+#   __PYTHON__      pinned interpreter (must run `python3 -S -u sidecar.py`)
+#   __EXTRAENV__    optional extra Environment= lines (HERMES_HOME, HERMES_BIN)
+#
+# The `-S` flag is mandatory per the upstream sidecar contract: it prevents
+# PATH/sitecustomize/.pth startup hooks from replacing the vetted scaffold.
+# Never put the sidecar token in this file — the WebUI mints it in the state dir
+# and the scaffold resolves it there.
+
+[Unit]
+Description=Hermes WebUI sidecar - Session Cleaner (purge conversations via the hermes CLI)
+After=default.target
+
+[Service]
+Type=simple
+WorkingDirectory=__WORKDIR__
+Environment=HERMES_WEBUI_STATE_DIR=__STATEDIR__
+Environment=HERMES_EXT_INSTALL_DIR=__INSTALLDIR__
+__EXTRAENV__ExecStart=__PYTHON__ -S -u sidecar.py
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

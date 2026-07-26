@@ -1,0 +1,15 @@
+# The upstream sidecar scaffold is FETCHED at install time, never vendored.
+# The upstream repository (hermes-webui/hermes-webui-extensions) ships no
+# license, so redistributing these files here would not be permitted — and the
+# contract wants them byte-identical to upstream anyway.
+sidecar/sidecar_base.py
+sidecar/sidecar.py
+sidecar/__pycache__/
+**/__pycache__/
+*.pyc
+
+# Local install artifacts
+.scaffold-cache/
+*.rendered
+*.bak
+*.log

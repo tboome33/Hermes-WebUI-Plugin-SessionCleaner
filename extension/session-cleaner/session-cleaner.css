@@ -1,0 +1,206 @@
+/* Session Cleaner — styles.
+ * Every rule is namespaced under `sc-` so nothing can collide with the WebUI's
+ * own stylesheet. Colors fall back gracefully when a WebUI theme variable is
+ * missing, and a light-scheme block mirrors the dark defaults.
+ *
+ * Copyright 2026 Roland Galzy
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* Fallback launcher only — the normal entry point is the rail button, which
+   inherits the WebUI's own `rail-btn nav-tab` styling. */
+.sc-fab {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 9000;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color, #3a3a44);
+  background: var(--bg-secondary, #23232b);
+  color: var(--text-primary, #e8e8ee);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.72;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.15s, transform 0.15s;
+}
+.sc-fab:hover { opacity: 1; transform: scale(1.06); }
+
+.sc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.sc-panel {
+  width: min(680px, 94vw);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid var(--border-color, #3a3a44);
+  background: var(--bg-primary, #17171d);
+  color: var(--text-primary, #e8e8ee);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+  font-size: 14px;
+}
+
+.sc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color, #3a3a44);
+}
+.sc-title { font-weight: 600; font-size: 15px; }
+.sc-x {
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 22px;
+  cursor: pointer;
+  opacity: 0.7;
+  padding: 0 4px;
+}
+.sc-x:hover { opacity: 1; }
+
+.sc-body {
+  padding: 14px 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 140px;
+}
+
+.sc-stats { display: flex; flex-wrap: wrap; gap: 6px; }
+.sc-chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color, #3a3a44);
+  background: var(--bg-secondary, #23232b);
+  font-size: 12px;
+}
+.sc-chip-total { font-weight: 600; }
+.sc-chip-db { opacity: 0.75; }
+
+.sc-quick { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.sc-btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color, #3a3a44);
+  background: var(--bg-secondary, #23232b);
+  color: var(--text-primary, #e8e8ee);
+  cursor: pointer;
+  font-size: 13px;
+  transition: filter 0.12s;
+}
+.sc-btn:hover:not(:disabled) { filter: brightness(1.2); }
+.sc-btn:disabled { opacity: 0.45; cursor: default; }
+.sc-btn-primary { border-color: #3b82f6; background: #1d4ed8; color: #fff; }
+.sc-btn-danger { border-color: #dc2626; background: #7f1d1d; color: #fecaca; }
+.sc-btn-danger:hover:not(:disabled) { background: #991b1b; filter: none; }
+.sc-btn-soft { opacity: 0.85; }
+
+.sc-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-color, #3a3a44);
+  border-radius: 8px;
+  overflow-y: auto;
+  max-height: 42vh;
+}
+.sc-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-color, #2c2c34);
+  cursor: pointer;
+}
+.sc-row:last-child { border-bottom: none; }
+.sc-row:hover { background: var(--bg-secondary, #1f1f26); }
+.sc-row input[type='checkbox'] { flex-shrink: 0; }
+.sc-row-main { min-width: 0; }
+.sc-row-title {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sc-row-sub {
+  font-size: 11.5px;
+  opacity: 0.65;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sc-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sc-opt { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+
+.sc-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 8px;
+  text-align: center;
+}
+.sc-msg { margin: 0; }
+.sc-msg-small { margin: 0; font-size: 12px; opacity: 0.7; }
+.sc-error { color: #f87171; }
+.sc-failed { width: 100%; text-align: left; }
+
+.sc-bar {
+  width: 80%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-secondary, #23232b);
+  overflow: hidden;
+}
+.sc-bar-fill {
+  height: 100%;
+  background: #3b82f6;
+  border-radius: 999px;
+  transition: width 0.4s;
+}
+
+.sc-spinner {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid var(--border-color, #3a3a44);
+  border-top-color: #3b82f6;
+  animation: sc-spin 0.8s linear infinite;
+}
+@keyframes sc-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-color-scheme: light) {
+  .sc-panel { background: var(--bg-primary, #fff); color: var(--text-primary, #1c1c22); }
+  .sc-fab { background: var(--bg-secondary, #f3f3f6); color: var(--text-primary, #1c1c22); }
+  .sc-chip, .sc-btn { background: var(--bg-secondary, #f3f3f6); color: var(--text-primary, #1c1c22); }
+  .sc-btn-danger { background: #fee2e2; color: #991b1b; }
+  .sc-btn-primary { background: #2563eb; color: #fff; }
+  .sc-row:hover { background: var(--bg-secondary, #f6f6fa); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-spinner { animation-duration: 3s; }
+  .sc-bar-fill, .sc-fab, .sc-btn { transition: none; }
+}

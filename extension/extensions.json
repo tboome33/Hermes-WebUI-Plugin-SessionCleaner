@@ -1,0 +1,17 @@
+{
+  "extensions": [
+    {
+      "id": "session-cleaner",
+      "name": "Session Cleaner",
+      "description": "Permanently delete stored Hermes conversations (by source, by selection, or all) and compact the session database.",
+      "scripts": ["session-cleaner/session-cleaner.js"],
+      "stylesheets": ["session-cleaner/session-cleaner.css"],
+      "sidecar": {
+        "type": "loopback",
+        "origin": "http://127.0.0.1:17801",
+        "health_path": "/health",
+        "proxy_auth": "token-v1"
+      }
+    }
+  ]
+}
